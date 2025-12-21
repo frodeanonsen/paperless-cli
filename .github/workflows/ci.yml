@@ -26,23 +26,16 @@ jobs:
       - name: Install dependencies
         run: |
           uv pip install --system -e .
-
-      - name: Install ruff
-        run: |
-          uv tool install ruff
-
-      - name: Install basedpyright
-        run: |
-          uv tool install basedpyright
+          uv pip install --system ruff basedpyright
 
       - name: Run ruff linter
         run: |
-          uv tool run ruff check paperless
+          uv run ruff check paperless
 
       - name: Run ruff formatter check
         run: |
-          uv tool run ruff format --check paperless
+          uv run ruff format --check paperless
 
       - name: Run basedpyright type checker
         run: |
-          uv tool run basedpyright --level error paperless
+          uv run basedpyright --level error paperless
