@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.14.2/.schema/devbox.schema.json",
+  "packages": [
+    "uv@latest",
+    "ruff@latest",
+    "basedpyright@latest",
+    "pre-commit@latest",
+    "just@latest"
+  ],
+  "shell": {
+    "init_hook": ["echo 'Welcome to devbox!' > /dev/null"],
+    "scripts": {
+      "test": ["echo \"Error: no test specified\" && exit 1"],
+      "lint": ["ruff check paperless"],
+      "format": ["ruff format paperless"],
+      "format-check": ["ruff format --check paperless"],
+      "typecheck": ["basedpyright --level error paperless"],
+      "check": [
+        "ruff check paperless",
+        "ruff format --check paperless",
+        "basedpyright --level error paperless"
+      ],
+      "fix": ["ruff check --fix paperless", "ruff format paperless"]
+    }
+  }
+}
